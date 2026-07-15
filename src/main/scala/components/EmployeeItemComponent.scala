@@ -2,6 +2,7 @@ package app.components
 import org.scalajs.dom
 import japgolly.scalajs.react._
 import japgolly.scalajs.react.vdom.html_<^._
+import app.models.Employee
 
 object AppEmployeeItem {
   val EmployeeItemComponent = ScalaComponent
@@ -15,15 +16,6 @@ object AppEmployeeItem {
       )
     )
     .build
-
-  case class Employee(
-      id: Int,
-      firstName: String,
-      lastName: String,
-      email: String,
-      jobTitle: String,
-      department: String
-  )
 
   case class EmployeeRowProps(
       // Core Data
