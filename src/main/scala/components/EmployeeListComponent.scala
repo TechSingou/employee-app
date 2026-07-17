@@ -11,7 +11,7 @@ object AppEmployeeList {
     .builder[List[Employee]]("EmployeeList")
     .render_P(employees =>
       <.div(
-        state.employees.toVdomArray { employee =>
+        employees.toVdomArray { employee =>
           // Wrap sibling elements inside a div so they don't break syntax
           <.div(
             ^.key := employee.id,
