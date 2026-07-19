@@ -7,18 +7,29 @@ import app.models.Employee
 
 object AppEmployeeList {
 
+  case class EmployeeListProps(
+      employees: List[Employee],
+      onEmployeeSelected: Employee => Callback
+  )
+
   val EmployeeListComponent = ScalaComponent
-    .builder[List[Employee]]("EmployeeList")
-    .render_P(employees =>
+    .builder[EmployeeListProps]("EmployeeList")
+    .render_P(props =>
       <.div(
-        employees.toVdomArray { employee =>
+        props.employees.toVdomArray { employee =>
           // Wrap sibling elements inside a div so they don't break syntax
           <.div(
             ^.key := employee.id,
             <.hr,
-            EmployeeItemComponent(props = EmployeeRowProps(employee = employee))
+            EmployeeItemComponent(
+              props = EmployeeRowProps(
+                employee = employee,
+                onSelected = props.onEmployeeSelected
+              )
+            )
           )
-        }
+        },
+        <.hr
       )
     )
     .build

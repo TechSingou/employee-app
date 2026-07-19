@@ -9,17 +9,19 @@ object AppEmployeeItem {
     .builder[EmployeeRowProps]("EmployeeItem")
     .render_P((props) =>
       <.div(
+        ^.onClick --> props.onSelected(props.employee),
         <.h2(s"${props.employee.firstName} ${props.employee.lastName}"),
-        <.h4(s"${props.employee.jobTitle}"),
-        <.h4(s"${props.employee.department}"),
-        <.small(s"${props.employee.email}")
+        <.h4(s"${props.employee.jobTitle}")
+        // <.h4(s"${props.employee.department}"),
+        // <.small(s"${props.employee.email}")
       )
     )
     .build
 
   case class EmployeeRowProps(
       // Core Data
-      employee: Employee
+      employee: Employee,
+      onSelected: Employee => Callback
 
       // TODO : add UI & Interaction State (isSelected, isExpanded, isReadOnly)
       // isSelected: Boolean,
