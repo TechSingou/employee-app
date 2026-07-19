@@ -24,13 +24,9 @@ object AppEmployeePage {
             }
           )
         ),
-        if (state.selectedEmployee.isDefined) {
-          EmployeeDetailsComponent(
-            props = EmployeeDetailsProps(employee = state.selectedEmployee.get)
-          )
-        } else {
-          <.small("Aucun employé sélectionné.")
-        }
+        EmployeeDetailsComponent(
+          props = EmployeeDetailsProps(employee = state.selectedEmployee)
+        )
       )
     )
     .build

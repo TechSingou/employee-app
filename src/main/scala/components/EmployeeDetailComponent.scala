@@ -9,17 +9,25 @@ import app.models.Employee
 object AppEmployeeDetails {
 
   case class EmployeeDetailsProps(
-      employee: Employee
+      employee: Option[Employee]
   )
 
   val EmployeeDetailsComponent = ScalaComponent
     .builder[EmployeeDetailsProps]("EmployeeDetails")
     .render_P(props =>
       <.div(
-        <.h4("Employe selecltionne"),
-        <.h5(s"${props.employee.firstName} ${props.employee.lastName}"),
-        <.h5(s"${props.employee.jobTitle}"),
-        <.small(s"${props.employee.department}")
+        props.employee match {
+          case Some(employee) =>
+            <.div(
+              <.h4("Employe selectionne"),
+              <.h5(
+                s"${(props.employee.get).firstName} ${(props.employee.get).lastName}"
+              ),
+              <.h5(s"${props.employee.get.jobTitle}"),
+              <.small(s"${props.employee.get.department}")
+            )
+          case None => <.small("Aucun employé sélectionné.")
+        }
       )
     )
     .build
