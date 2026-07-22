@@ -11,12 +11,31 @@ object AppEmployeePage {
 
   val EmployeePageComponent = ScalaComponent
     .builder[Unit]("EmployeePage")
-    .initialState(EmployeePageState(selectedEmployee = None))
+    .initialState(
+      EmployeePageState(
+        selectedEmployee = None,
+        employeeList = SampleEmployees.sampleEmployees
+      )
+    )
     .renderS(($, state) =>
       <.div(
+        EmployeeFormComponent(
+          EmployeeFormProps(
+            onSubmit = { newEmp =>
+              val updatedEmp =
+                newEmp.copy(id = state.employeeList.length + 1)
+              $.modState(oldState =>
+                oldState.copy(
+                  employeeList = oldState.employeeList :+ updatedEmp
+                )
+              )
+            }
+          )
+        ),
+
         EmployeeListComponent(props =
           EmployeeListProps(
-            employees = SampleEmployees.sampleEmployees,
+            employees = state.employeeList,
             onEmployeeSelected = { emp =>
               $.modState(oldState =>
                 oldState.copy(selectedEmployee = Some(emp))
@@ -32,7 +51,8 @@ object AppEmployeePage {
     .build
 
   case class EmployeePageState(
-      selectedEmployee: Option[Employee]
+      selectedEmployee: Option[Employee],
+      employeeList: List[Employee]
   )
 }
 
