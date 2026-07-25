@@ -6,10 +6,12 @@ import japgolly.scalajs.react._
 import japgolly.scalajs.react.vdom.html_<^._
 
 case class EmployeeFormProps(
+    newEmployee: Employee,
     onSubmit: Employee => Callback
 )
 
 case class EmployeeFormState(
+    id: Int,
     firstName: String,
     lastName: String,
     email: String,
@@ -19,16 +21,23 @@ case class EmployeeFormState(
 
 val EmployeeFormComponent = ScalaComponent
   .builder[EmployeeFormProps]("EmployeeForm")
-  .initialState(
+  .initialStateFromProps(props =>
     EmployeeFormState(
-      firstName = "",
-      lastName = "",
-      email = "",
-      jobTitle = "",
-      department = ""
+      id = props.newEmployee.id,
+      firstName = props.newEmployee.firstName,
+      lastName = props.newEmployee.lastName,
+      email = props.newEmployee.email,
+      jobTitle = props.newEmployee.jobTitle,
+      department = props.newEmployee.department
     )
   )
   .renderPS(($, props, state) =>
+    dom.console
+      .log(s"Submitting form for: ${state.firstName} ${state.lastName}")
+    dom.console
+      .log(
+        s"Submitting form for: ${props.newEmployee.firstName} ${props.newEmployee.lastName}"
+      )
     val isValid =
       state.firstName.nonEmpty && state.lastName.nonEmpty && state.email.nonEmpty
     <.div(
@@ -85,24 +94,16 @@ val EmployeeFormComponent = ScalaComponent
       ),
       <.button(
         ^.disabled := !isValid,
-        ^.onClick --> (props.onSubmit(
+        ^.onClick --> props.onSubmit(
           Employee(
-            id = 0,
+            id = state.id,
             firstName = state.firstName,
             lastName = state.lastName,
             email = state.email,
             jobTitle = state.jobTitle,
             department = state.department
           )
-        ) >> $.modState { oldState =>
-          oldState.copy(
-            firstName = "",
-            lastName = "",
-            email = "",
-            jobTitle = "",
-            department = ""
-          )
-        }),
+        ),
         "Add Employee"
       )
     )

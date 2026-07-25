@@ -9,7 +9,8 @@ object AppEmployeeList {
 
   case class EmployeeListProps(
       employees: List[Employee],
-      onEmployeeSelected: Employee => Callback
+      onEmployeeSelected: Employee => Callback,
+      onEmployeeEdit: Employee => Callback
   )
 
   val EmployeeListComponent = ScalaComponent
@@ -24,7 +25,8 @@ object AppEmployeeList {
             EmployeeItemComponent(
               props = EmployeeRowProps(
                 employee = employee,
-                onSelected = props.onEmployeeSelected
+                onSelected = props.onEmployeeSelected,
+                onEdit = props.onEmployeeEdit
               )
             )
           )
