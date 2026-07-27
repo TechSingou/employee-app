@@ -34,13 +34,13 @@ object AppEmployeePage {
       <.div(
         EmployeeFormComponent.withKey(formKey)(
           EmployeeFormProps(
-            newEmployee = state.draftEmployee,
+            employee = state.draftEmployee,
             onSubmit = { submittedEmp =>
               $.modState(oldState =>
                 val updatedList = if (submittedEmp.id == 0) {
                   // ADDING MODE: Generate a new ID and append to the list
                   val newId =
-                    oldState.employeeList.map(.id).maxOption.getOrElse(0) + 1
+                    oldState.employeeList.map(_.id).maxOption.getOrElse(0) + 1
                   val newEmp = submittedEmp.copy(id = newId)
                   oldState.employeeList :+ newEmp
                 } else {
@@ -48,7 +48,6 @@ object AppEmployeePage {
                   oldState.employeeList.map { currentEmp =>
                     if (currentEmp.id == submittedEmp.id) submittedEmp
                     else currentEmp
-
                   }
                 }
                 oldState.copy(

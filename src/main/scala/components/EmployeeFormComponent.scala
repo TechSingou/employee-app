@@ -6,7 +6,7 @@ import japgolly.scalajs.react._
 import japgolly.scalajs.react.vdom.html_<^._
 
 case class EmployeeFormProps(
-    newEmployee: Employee,
+    employee: Employee,
     onSubmit: Employee => Callback
 )
 
@@ -23,25 +23,20 @@ val EmployeeFormComponent = ScalaComponent
   .builder[EmployeeFormProps]("EmployeeForm")
   .initialStateFromProps(props =>
     EmployeeFormState(
-      id = props.newEmployee.id,
-      firstName = props.newEmployee.firstName,
-      lastName = props.newEmployee.lastName,
-      email = props.newEmployee.email,
-      jobTitle = props.newEmployee.jobTitle,
-      department = props.newEmployee.department
+      id = props.employee.id,
+      firstName = props.employee.firstName,
+      lastName = props.employee.lastName,
+      email = props.employee.email,
+      jobTitle = props.employee.jobTitle,
+      department = props.employee.department
     )
   )
-  .renderPS(($, props, state) =>
-    dom.console
-      .log(s"Submitting form for: ${state.firstName} ${state.lastName}")
-    dom.console
-      .log(
-        s"Submitting form for: ${props.newEmployee.firstName} ${props.newEmployee.lastName}"
-      )
+  .renderPS(($, props, state) => {
     val isValid =
-      state.firstName.nonEmpty && state.lastName.nonEmpty && state.email.nonEmpty
+      state.firstName.nonEmpty && state.lastName.nonEmpty && state.email.nonEmpty;
+    val isEditing = state.id != 0
     <.div(
-      <.h3("Nouveau Employe"),
+      <.h3(if (isEditing) "Modifier un employé" else "Ajouter un employé"),
       <.label("First Name"),
       <.input(
         ^.tpe := "text",
@@ -104,8 +99,11 @@ val EmployeeFormComponent = ScalaComponent
             department = state.department
           )
         ),
-        "Add Employee"
+        if (isEditing)
+          "Update Employee"
+        else
+          "Add Employee"
       )
     )
-  )
+  })
   .build
